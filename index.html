@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이수빈 - 수신 계정계 개발자 포트폴리오</title>
+  <meta name="description" content="수신 계정계 개발자, Java & JavaScript 개발자 포트폴리오">
+  <meta property="og:title" content="이수빈 - 수신 계정계 개발자">
+  <meta property="og:description" content="금융 시스템을 개발하고 있습니다">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Sans KR -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(236, 72, 153, 0.5) rgba(255, 245, 238, 1);
+    }
+
+    html::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    html::-webkit-scrollbar-track {
+      background: #fff5ee;
+    }
+
+    html::-webkit-scrollbar-thumb {
+      background-color: rgba(236, 72, 153, 0.5);
+      border-radius: 10px;
+      border: 2px solid #fff5ee;
+    }
+
+    /* 타이핑 커서 애니메이션 */
+    @keyframes blink {
+      0%, 49% {
+        opacity: 1;
+      }
+      50%, 100% {
+        opacity: 0;
+      }
+    }
+
+    .typing-cursor {
+      display: inline;
+      border-right: 3px solid #ec4899;
+      animation: blink 1s infinite;
+    }
+
+    /* 배경 Blob 애니메이션 */
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) translateX(0px);
+      }
+      33% {
+        transform: translateY(-20px) translateX(10px);
+      }
+      66% {
+        transform: translateY(10px) translateX(-10px);
+      }
+    }
+
+    @keyframes float-slow {
+      0%, 100% {
+        transform: translateY(0px) translateX(0px);
+      }
+      33% {
+        transform: translateY(20px) translateX(-15px);
+      }
+      66% {
+        transform: translateY(-10px) translateX(15px);
+      }
+    }
+
+    .blob {
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .blob-slow {
+      animation: float-slow 10s ease-in-out infinite;
+    }
+
+    /* Fade-up 스크롤 애니메이션 */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger delays */
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+    .delay-400 { transition-delay: 400ms; }
+    .delay-500 { transition-delay: 500ms; }
+
+    /* 스킬 카드 호버 */
+    .skill-card {
+      transition: all 0.3s ease;
+      border: 1px solid #dbeafe;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      border-color: #ec4899;
+      box-shadow: 0 0 20px rgba(236, 72, 153, 0.2);
+    }
+
+    /* 프로젝트 카드 호버 */
+    .project-card {
+      transition: all 0.3s ease;
+    }
+
+    .project-card:hover {
+      box-shadow: 0 0 30px rgba(236, 72, 153, 0.25);
+    }
+
+    .project-top-bar {
+      height: 4px;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Toast 알림 */
+    @keyframes slideInUp {
+      from {
+        transform: translateY(100px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOutDown {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(100px);
+        opacity: 0;
+      }
+    }
+
+    #toast {
+      animation: slideInUp 0.3s ease-out;
+    }
+
+    #toast.hide {
+      animation: slideOutDown 0.3s ease-in forwards;
+    }
+
+    /* 네비게이션 링크 활성화 */
+    .nav-link {
+      transition: all 0.3s ease;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-link.active {
+      color: #ec4899;
+      border-bottom-color: #ec4899;
+    }
+
+    /* 부드러운 배경 */
+    .gradient-bg {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+    }
+
+    /* CTA 버튼 */
+    .btn-primary {
+      background: #ec4899;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background: #f472b6;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+    }
+
+    .btn-secondary {
+      border: 2px solid #ec4899;
+      color: #ec4899;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(236, 72, 153, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* 모바일 메뉴 */
+    #mobile-menu {
+      transition: max-height 0.3s ease;
+      max-height: 0;
+      overflow: hidden;
+    }
+
+    #mobile-menu.open {
+      max-height: 300px;
+    }
+
+    /* 스크롤 인디케이터 */
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .scroll-indicator {
+      animation: bounce 2s infinite;
+    }
+
+    /* 벚꽃 테마 */
+    @keyframes sakura-fall {
+      0% {
+        opacity: 1;
+        transform: translateY(-10vh) translateX(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(100vh) translateX(100px);
+      }
+    }
+
+    .sakura {
+      position: fixed;
+      top: -10%;
+      font-size: 2rem;
+      opacity: 0.7;
+      animation: sakura-fall linear infinite;
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    @keyframes float-up-fade {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-60px) scale(1.4);
+      }
+    }
+
+    .score-popup {
+      position: fixed;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #f59e0b;
+      pointer-events: none;
+      z-index: 9999;
+      animation: float-up-fade 0.8s ease-out forwards;
+    }
+
+    #particle-score {
+      position: fixed;
+      top: 70px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 9999px;
+      padding: 4px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      z-index: 9998;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      display: none;
+      transition: transform 0.15s ease;
+    }
+
+    /* 봄 테마 (기본) */
+    body.spring {
+      background-color: #fce7f3 !important;
+    }
+
+    body.spring h1, body.spring h2, body.spring h3 {
+      color: #831843 !important;
+    }
+
+    body.spring #about {
+      background-color: #f8d7f1 !important;
+    }
+
+    body.spring #projects {
+      background-color: #fef3c7 !important;
+    }
+
+    body.spring .bear-background {
+      background-color: rgba(196, 181, 253, 0.3) !important;
+    }
+
+    body.spring .section-divider {
+      background-color: #ec4899 !important;
+    }
+
+    /* 여름 테마 */
+    body.summer {
+      background-color: #f0fdf4 !important;
+    }
+
+    body.summer h1, body.summer h2, body.summer h3 {
+      color: #15803d !important;
+    }
+
+    body.summer #about {
+      background-color: #dcfce7 !important;
+    }
+
+    body.summer #projects {
+      background-color: #fef9e7 !important;
+    }
+
+    body.summer .bear-background {
+      background-color: rgba(134, 239, 172, 0.3) !important;
+    }
+
+    body.summer .section-divider {
+      background-color: #22c55e !important;
+    }
+
+    /* 가을 테마 */
+    body.autumn {
+      background-color: #f5ede1 !important;
+    }
+
+    body.autumn h1, body.autumn h2, body.autumn h3 {
+      color: #92400e !important;
+    }
+
+    body.autumn #about {
+      background-color: #fed7aa !important;
+    }
+
+    body.autumn #projects {
+      background-color: #fedd91 !important;
+    }
+
+    body.autumn .bear-background {
+      background-color: rgba(254, 215, 170, 0.4) !important;
+    }
+
+    body.autumn .section-divider {
+      background-color: #d97706 !important;
+    }
+
+    /* 겨울 테마 */
+    body.winter {
+      background-color: #f0f9ff !important;
+    }
+
+    body.winter h1, body.winter h2, body.winter h3 {
+      color: #0c4a6e !important;
+    }
+
+    body.winter #about {
+      background-color: #cffafe !important;
+    }
+
+    body.winter #projects {
+      background-color: #e0f2fe !important;
+    }
+
+    body.winter .bear-background {
+      background-color: rgba(191, 219, 254, 0.3) !important;
+    }
+
+    body.winter .section-divider {
+      background-color: #0ea5e9 !important;
+    }
+
+    /* 헤더 로고 검정색 고정 */
+    nav > div > a {
+      color: #000000 !important;
+    }
+
+    nav > div > a span {
+      color: #000000 !important;
+    }
+
+    nav > div > a span:first-child {
+      color: #000000 !important;
+    }
+
+    /* 헤더 네비게이션 링크 테마 색상 */
+    body.spring .nav-link {
+      color: #831843 !important;
+    }
+
+    body.summer .nav-link {
+      color: #15803d !important;
+    }
+
+    body.autumn .nav-link {
+      color: #92400e !important;
+    }
+
+    body.winter .nav-link {
+      color: #0c4a6e !important;
+    }
+
+    /* 봄 테마 버튼 */
+    body.spring #theme-btn {
+      background-color: #fbcfe8 !important;
+      color: #831843 !important;
+    }
+
+    body.spring .btn-primary {
+      background-color: #ec4899 !important;
+    }
+
+    body.spring .btn-secondary {
+      border-color: #ec4899 !important;
+      color: #ec4899 !important;
+    }
+
+    /* 여름 테마 버튼 */
+    body.summer #theme-btn {
+      background-color: #bbf7d0 !important;
+      color: #15803d !important;
+    }
+
+    body.summer .btn-primary {
+      background-color: #22c55e !important;
+    }
+
+    body.summer .btn-secondary {
+      border-color: #22c55e !important;
+      color: #22c55e !important;
+    }
+
+    /* 가을 테마 버튼 */
+    body.autumn #theme-btn {
+      background-color: #fed7aa !important;
+      color: #92400e !important;
+    }
+
+    body.autumn .btn-primary {
+      background-color: #d97706 !important;
+    }
+
+    body.autumn .btn-secondary {
+      border-color: #d97706 !important;
+      color: #d97706 !important;
+    }
+
+    /* 겨울 테마 버튼 */
+    body.winter #theme-btn {
+      background-color: #bfdbfe !important;
+      color: #0c4a6e !important;
+    }
+
+    body.winter .btn-primary {
+      background-color: #0ea5e9 !important;
+    }
+
+    body.winter .btn-secondary {
+      border-color: #0ea5e9 !important;
+      color: #0ea5e9 !important;
+    }
+  </style>
+</head>
+<body class="bg-pink-50 text-rose-900 overflow-x-hidden">
+
+  <!-- 점수 카운터 -->
+  <div id="particle-score">⭐ 점수: <span id="score-value">0</span></div>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-rose-200 transition-all duration-300">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center space-x-2 text-xl font-bold transition" style="color: #000000 !important;">
+        <span style="color: #000000 !important;">이수빈</span>
+        <span class="w-2 h-2 bg-pink-500 rounded-full"></span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex space-x-8">
+        <a href="#about" class="nav-link text-rose-700 hover:text-pink-500">About</a>
+        <a href="#skills" class="nav-link text-rose-700 hover:text-pink-500">Skills</a>
+        <a href="#projects" class="nav-link text-rose-700 hover:text-pink-500">Projects</a>
+        <a href="#contact" class="nav-link text-rose-700 hover:text-pink-500">Contact</a>
+      </div>
+
+      <!-- Theme Switcher Button -->
+      <button id="theme-btn" class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-lg bg-pink-200 text-rose-900 hover:bg-pink-300 transition text-sm font-medium">
+        🌸
+      </button>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="sm:hidden text-rose-700 hover:text-pink-500">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden bg-rose-100">
+      <div class="px-4 py-4 space-y-4">
+        <a href="#about" class="block text-rose-700 hover:text-pink-500">About</a>
+        <a href="#skills" class="block text-rose-700 hover:text-pink-500">Skills</a>
+        <a href="#projects" class="block text-rose-700 hover:text-pink-500">Projects</a>
+        <a href="#contact" class="block text-rose-700 hover:text-pink-500">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="min-h-screen flex items-center justify-center pt-20 px-4">
+    <div class="max-w-5xl mx-auto w-full grid md:grid-cols-2 gap-8 lg:gap-12 items-center relative">
+
+      <!-- Hero Background Blobs -->
+      <div class="absolute inset-0 hidden lg:block">
+        <div class="absolute top-20 right-10 w-72 h-72 bg-pink-400 rounded-full blur-3xl opacity-10 blob"></div>
+        <div class="absolute top-40 right-40 w-72 h-72 bg-purple-400 rounded-full blur-3xl opacity-10 blob-slow"></div>
+        <div class="absolute -bottom-20 left-20 w-96 h-96 bg-pink-300 rounded-full blur-3xl opacity-5 blob"></div>
+      </div>
+
+      <!-- Left: Text Content -->
+      <div class="relative z-10 fade-up">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight text-rose-900">
+          안녕하세요,<br>저는 <span style="color: #000000 !important;">이수빈</span>입니다.
+        </h1>
+
+        <p class="text-xl md:text-2xl text-rose-800 mb-8 h-16">
+          <span id="typing-text" class="text-rose-800">수신 계정계 개발자</span><span class="typing-cursor"></span>
+        </p>
+
+        <p class="text-base md:text-lg text-rose-700 mb-8 leading-relaxed">
+          수신 계정계 시스템을 개발하고 있습니다.<br>
+          Java와 JavaScript를 활용하여 금융 서비스의 핵심을 만들고 있습니다.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#projects" class="btn-primary px-8 py-3 rounded-lg font-semibold text-center text-white">
+            프로젝트 보기
+          </a>
+          <a href="#contact" class="btn-secondary px-8 py-3 rounded-lg font-semibold text-center">
+            연락하기
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Bear Image -->
+      <div class="hidden md:flex relative h-96 lg:h-full items-center justify-center">
+        <div class="relative">
+          <img src="images/bear.jfif" alt="귀여운 곰돌이" class="w-72 h-72 object-cover rounded-full shadow-2xl hover:scale-105 transition-transform duration-300">
+          <div class="bear-background absolute -bottom-4 -right-4 w-32 h-32 bg-pink-300/30 rounded-full blur-2xl"></div>
+          <div class="bear-emoji absolute text-5xl"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center scroll-indicator">
+      <span class="text-rose-600 text-sm mb-2">아래로 스크롤</span>
+      <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 md:py-28 px-4 bg-purple-100/20">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-2 text-rose-900"><span id="about-emoji">🌸</span> About Me</h2>
+      <div class="w-16 h-1 bg-pink-300 rounded mb-12 section-divider"></div>
+
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <!-- Avatar -->
+        <div class="flex justify-center fade-up">
+          <div class="relative">
+            <div id="avatar-circle" class="w-64 h-64 rounded-full flex items-center justify-center shadow-2xl" style="background-color: #f8b4d4;">
+              <div class="text-center">
+                <div class="text-white text-6xl font-bold">수</div>
+                <div class="text-white text-3xl font-bold mt-2">빈</div>
+              </div>
+            </div>
+            <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-amber-300/20 rounded-full blur-2xl"></div>
+          </div>
+        </div>
+
+        <!-- Bio -->
+        <div class="fade-up delay-200">
+          <p class="text-lg text-rose-800 mb-6 leading-relaxed">
+            <span class="text-pink-500 font-semibold">수신 계정계</span> 개발자로 일하고 있습니다.
+          </p>
+          <p class="text-lg text-rose-800 mb-6 leading-relaxed">
+            수신 계좌, 외화예금, 금융 사기 대응 시스템 등 핵심 금융 서비스의 개발과 운영을 담당하고 있으며, 한도 대출 시스템 운영업무도 진행 중입니다.
+          </p>
+          <p class="text-lg text-rose-700 mb-8 leading-relaxed">
+            Java 백엔드 개발과 JavaScript를 활용한 풀스택 개발 경험을 갖고 있으며, 금융 도메인에 대한 깊이 있는 이해를 바탕으로 안정적이고 확장성 있는 시스템을 만들기 위해 노력하고 있습니다.
+          </p>
+
+          <!-- Tags -->
+          <div class="flex flex-wrap gap-3">
+            <span class="px-4 py-2 rounded-full bg-pink-200/50 text-pink-700 text-sm font-medium border border-pink-300 theme-tag-java">Java</span>
+            <span class="px-4 py-2 rounded-full bg-purple-200/50 text-purple-700 text-sm font-medium border border-purple-300 theme-tag-js">JavaScript</span>
+            <span class="px-4 py-2 rounded-full bg-amber-200/50 text-amber-700 text-sm font-medium border border-amber-300 theme-tag-domain">금융 도메인</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-20 md:py-28 px-4">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-2 text-rose-900"><span id="skills-emoji">🌸</span> Skills</h2>
+      <div class="w-16 h-1 bg-pink-300 rounded mb-12"></div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Languages -->
+        <div class="skill-card bg-pink-100 p-8 rounded-xl fade-up">
+          <h3 class="text-2xl font-bold mb-6 flex items-center text-rose-900">
+            <span class="inline-block w-2 h-2 bg-pink-400 rounded-full mr-3"></span>
+            Languages
+          </h3>
+          <ul class="space-y-3 text-rose-800">
+            <li class="flex items-center">
+              <span class="w-2 h-2 bg-pink-500 rounded-full mr-3"></span>
+              Java (Primary)
+            </li>
+            <li class="flex items-center">
+              <span class="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+              JavaScript / TypeScript
+            </li>
+            <li class="flex items-center">
+              <span class="w-2 h-2 bg-pink-400 rounded-full mr-3"></span>
+              SQL
+            </li>
+          </ul>
+        </div>
+
+        <!-- Banking Domain -->
+        <div class="skill-card bg-purple-100 p-8 rounded-xl fade-up delay-100">
+          <h3 class="text-2xl font-bold mb-6 flex items-center text-rose-900">
+            <span class="inline-block w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+            Banking Domain
+          </h3>
+          <ul class="space-y-3 text-rose-800">
+            <li class="flex items-center">
+              <span class="w-2 h-2 bg-pink-500 rounded-full mr-3"></span>
+              수신 계좌 시스템
+            </li>
+            <li class="flex items-center">
+              <span class="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+              외화예금 (FX Deposit)
+            </li>
+            <li class="flex items-center">
+              <span class="w-2 h-2 bg-amber-400 rounded-full mr-3"></span>
+              금융 사기 대응
+            </li>
+            <li class="flex items-center">
+              <span class="w-2 h-2 bg-pink-400 rounded-full mr-3"></span>
+              한도 대출 시스템
+            </li>
+          </ul>
+        </div>
+
+        <!-- Development -->
+        <div class="skill-card bg-amber-100 p-8 rounded-xl fade-up delay-200">
+          <h3 class="text-2xl font-bold mb-6 flex items-center text-rose-900">
+            <span class="inline-block w-2 h-2 bg-amber-400 rounded-full mr-3"></span>
+            Development
+          </h3>
+          <ul class="space-y-3 text-rose-800">
+            <li class="flex items-center">
+              <span class="w-2 h-2 bg-pink-500 rounded-full mr-3"></span>
+              Spring Framework
+            </li>
+            <li class="flex items-center">
+              <span class="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+              REST API
+            </li>
+            <li class="flex items-center">
+              <span class="w-2 h-2 bg-amber-400 rounded-full mr-3"></span>
+              Git / Version Control
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-20 md:py-28 px-4 bg-amber-100/20">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-2 text-rose-900"><span id="projects-emoji">🌸</span> Projects</h2>
+      <div class="w-16 h-1 bg-pink-300 rounded mb-12"></div>
+
+      <div class="grid md:grid-cols-2 gap-6 lg:grid-cols-3">
+        <!-- Project 1: 외화예금 -->
+        <div class="project-card bg-amber-100 rounded-xl overflow-hidden fade-up hover:shadow-lg">
+          <div class="project-top-bar bg-gradient-to-r from-amber-300 to-orange-300"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-bold mb-3 text-rose-900">외화예금 프로젝트</h3>
+            <p class="text-rose-700 mb-6 leading-relaxed">
+              외화 수신 계좌의 핵심 기능 개발. 다양한 통화 지원 및 환율 연동 시스템 구축.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-amber-400/40 text-amber-700 text-xs font-medium">진행중</span>
+              <span class="px-3 py-1 rounded-full bg-pink-300/40 text-pink-700 text-xs font-medium">Java</span>
+              <span class="px-3 py-1 rounded-full bg-purple-300/40 text-purple-700 text-xs font-medium">금융</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: 전기통신금융사기 -->
+        <div class="project-card bg-emerald-100 rounded-xl overflow-hidden fade-up delay-100 hover:shadow-lg">
+          <div class="project-top-bar bg-gradient-to-r from-emerald-300 to-teal-300"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-bold mb-3 text-rose-900">전기통신금융사기 대응</h3>
+            <p class="text-rose-700 mb-6 leading-relaxed">
+              금융 사기 탐지 및 대응 시스템 운영. 실시간 이상 탐지 및 고객 보호 업무.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-emerald-400/40 text-emerald-700 text-xs font-medium">운영중</span>
+              <span class="px-3 py-1 rounded-full bg-pink-300/40 text-pink-700 text-xs font-medium">운영</span>
+              <span class="px-3 py-1 rounded-full bg-rose-400/40 text-rose-700 text-xs font-medium">보안</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: 한도대출 -->
+        <div class="project-card bg-cyan-100 rounded-xl overflow-hidden fade-up delay-200 hover:shadow-lg">
+          <div class="project-top-bar bg-gradient-to-r from-cyan-300 to-sky-300"></div>
+          <div class="p-8">
+            <h3 class="text-2xl font-bold mb-3 text-rose-900">한도대출 시스템</h3>
+            <p class="text-rose-700 mb-6 leading-relaxed">
+              한도 대출 시스템 운영 및 유지보수. 고객 신용도 관리 및 대출 심사 프로세스.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-emerald-400/40 text-emerald-700 text-xs font-medium">운영중</span>
+              <span class="px-3 py-1 rounded-full bg-pink-300/40 text-pink-700 text-xs font-medium">운영</span>
+              <span class="px-3 py-1 rounded-full bg-cyan-400/40 text-cyan-700 text-xs font-medium">대출</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 md:py-28 px-4">
+    <div class="max-w-2xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-2 text-rose-900"><span id="contact-emoji">🌸</span> Contact</h2>
+      <div class="w-16 h-1 bg-pink-300 rounded mx-auto mb-12"></div>
+
+      <p class="text-xl text-rose-800 mb-12">
+        함께 성장하고 싶으신가요?<br>
+        편하게 연락주세요.
+      </p>
+
+      <!-- Email -->
+      <div class="mb-8 fade-up">
+        <div id="email-chip" class="inline-block px-6 py-3 rounded-full bg-pink-200/50 border border-pink-400 text-pink-700 font-semibold cursor-pointer hover:bg-pink-200 transition">
+          mrkl9442@naver.com
+        </div>
+        <p class="text-rose-600 text-sm mt-2">클릭하여 이메일 주소 복사</p>
+      </div>
+
+      <!-- Email Link Button -->
+      <a href="mailto:mrkl9442@naver.com" class="btn-primary inline-block px-8 py-3 rounded-lg font-semibold text-white">
+        이메일 보내기
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-rose-100 py-8 px-4 border-t border-rose-200">
+    <div class="max-w-5xl mx-auto text-center text-rose-600 text-sm">
+      <p>&copy; 2026 이수빈. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg font-medium">
+    이메일이 복사되었습니다!
+  </div>
+
+  <script>
+    // 1. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+
+    // Close mobile menu when link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // 2. Typing Animation
+    const typingText = document.getElementById('typing-text');
+    const roles = ['수신 계정계 개발자', 'Java Developer', 'FullStack Engineer'];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function typeWriter() {
+      const currentRole = roles[roleIndex];
+
+      if (isDeleting) {
+        charIndex--;
+      } else {
+        charIndex++;
+      }
+
+      typingText.textContent = currentRole.substring(0, charIndex);
+
+      let speed = isDeleting ? 50 : 100;
+
+      if (!isDeleting && charIndex === currentRole.length) {
+        speed = 2000; // Pause before deleting
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        speed = 500; // Pause before typing next role
+      }
+
+      setTimeout(typeWriter, speed);
+    }
+
+    typeWriter();
+
+    // 3. Scroll Spy Navigation
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const observerOptions = {
+      threshold: 0.3,
+      rootMargin: '-100px 0px -66% 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.remove('active'));
+          const activeLink = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+          if (activeLink) {
+            activeLink.classList.add('active');
+          }
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => observer.observe(section));
+
+    // 4. Scroll-triggered Fade-up Animation
+    const fadeUpElements = document.querySelectorAll('.fade-up');
+
+    const fadeUpObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeUpElements.forEach(el => fadeUpObserver.observe(el));
+
+    // 5. Email Copy to Clipboard
+    const emailChip = document.getElementById('email-chip');
+    const toast = document.getElementById('toast');
+    const email = 'mrkl9442@naver.com';
+
+    emailChip.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+
+        // Show toast
+        toast.classList.remove('hidden');
+
+        // Hide toast after 2 seconds
+        setTimeout(() => {
+          toast.classList.add('hide');
+          setTimeout(() => {
+            toast.classList.add('hidden');
+            toast.classList.remove('hide');
+          }, 300);
+        }, 2000);
+      } catch (err) {
+        console.error('Failed to copy email:', err);
+      }
+    });
+
+    // 6. Add shadow to navbar on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('shadow-lg', 'border-slate-700');
+      } else {
+        navbar.classList.remove('shadow-lg', 'border-slate-700');
+      }
+    });
+
+    // 7. 입자 관련 전역 변수
+    let particleInterval;
+    let currentParticle = '🌸';
+    let particleScore = 0;
+
+    function createParticle(emoji, duration = 8000) {
+      const particle = document.createElement('div');
+      particle.classList.add('sakura');
+      particle.innerHTML = emoji;
+      particle.style.left = Math.random() * window.innerWidth + 'px';
+      particle.style.animationDuration = (Math.random() * 4 + 5) + 's';
+      particle.style.opacity = Math.random() * 0.5 + 0.3;
+      document.body.appendChild(particle);
+
+      // 클릭 핸들러 추가
+      particle.addEventListener('click', (e) => {
+        e.stopPropagation();
+
+        // 1. 파티클 제거
+        if (particle.parentNode) {
+          particle.remove();
+        }
+
+        // 2. "+1 ✨" 팝업 생성
+        const popup = document.createElement('div');
+        popup.classList.add('score-popup');
+        popup.textContent = '+1 ✨';
+        popup.style.left = (e.clientX - 20) + 'px';
+        popup.style.top = (e.clientY - 10) + 'px';
+        document.body.appendChild(popup);
+        setTimeout(() => popup.remove(), 800);
+
+        // 3. 점수 업데이트
+        particleScore++;
+        const scoreEl = document.getElementById('particle-score');
+        document.getElementById('score-value').textContent = particleScore;
+        scoreEl.style.display = 'block';
+
+        // 4. 점수 표시 bounce 효과
+        scoreEl.style.transform = 'scale(1.2)';
+        setTimeout(() => {
+          scoreEl.style.transform = 'scale(1)';
+        }, 150);
+      });
+
+      setTimeout(() => {
+        if (particle.parentNode) {
+          particle.remove();
+        }
+      }, duration);
+    }
+
+    function startParticles(emoji, frequency = 300) {
+      // 기존 interval 중지
+      if (particleInterval) {
+        clearInterval(particleInterval);
+      }
+
+      // 기존 입자 제거
+      document.querySelectorAll('.sakura').forEach(el => {
+        if (el.parentNode) {
+          el.remove();
+        }
+      });
+
+      // 새 입자 시작
+      currentParticle = emoji;
+      particleInterval = setInterval(() => {
+        createParticle(emoji);
+      }, frequency);
+    }
+
+    // 8. 계절 테마 전환
+    const themeBtn = document.getElementById('theme-btn');
+    const themes = ['spring', 'summer', 'autumn', 'winter'];
+    const themeEmojis = ['🌸', '☀️', '🍂', '❄️'];
+    const themeNames = ['Spring', 'Summer', 'Autumn', 'Winter'];
+    let currentThemeIndex = 0;
+
+    // 초기 봄 테마 입자 시작
+    startParticles('🌸', 300);
+
+    function updateTheme(themeIndex) {
+      const theme = themes[themeIndex];
+      const body = document.body;
+
+      // 기존 테마 클래스 제거
+      themes.forEach(t => body.classList.remove(t));
+
+      // 새로운 테마 클래스 추가
+      body.classList.add(theme);
+
+      // 버튼 업데이트
+      themeBtn.textContent = themeEmojis[themeIndex];
+      themeBtn.title = `현재 테마: ${themeNames[themeIndex]}`;
+
+      // 섹션 제목 이모지 업데이트
+      const sectionEmojis = {
+        spring: '🌸',
+        summer: '☀️',
+        autumn: '🍂',
+        winter: '❄️'
+      };
+
+      const emojiIds = ['about-emoji', 'skills-emoji', 'projects-emoji', 'contact-emoji'];
+      emojiIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.textContent = sectionEmojis[theme];
+        }
+      });
+
+      // 태그 색상 업데이트
+      const tagColors = {
+        spring: { java: 'bg-pink-200/50 text-pink-700 border-pink-300', js: 'bg-purple-200/50 text-purple-700 border-purple-300', domain: 'bg-amber-200/50 text-amber-700 border-amber-300' },
+        summer: { java: 'bg-green-200/50 text-green-700 border-green-300', js: 'bg-emerald-200/50 text-emerald-700 border-emerald-300', domain: 'bg-yellow-200/50 text-yellow-700 border-yellow-300' },
+        autumn: { java: 'bg-orange-200/50 text-orange-700 border-orange-300', js: 'bg-red-200/50 text-red-700 border-red-300', domain: 'bg-amber-200/50 text-amber-700 border-amber-300' },
+        winter: { java: 'bg-blue-200/50 text-blue-700 border-blue-300', js: 'bg-cyan-200/50 text-cyan-700 border-cyan-300', domain: 'bg-indigo-200/50 text-indigo-700 border-indigo-300' }
+      };
+
+      const tagJava = document.querySelector('.theme-tag-java');
+      const tagJs = document.querySelector('.theme-tag-js');
+      const tagDomain = document.querySelector('.theme-tag-domain');
+
+      if (tagJava) {
+        tagJava.className = `px-4 py-2 rounded-full text-sm font-medium theme-tag-java ${tagColors[theme].java}`;
+      }
+      if (tagJs) {
+        tagJs.className = `px-4 py-2 rounded-full text-sm font-medium theme-tag-js ${tagColors[theme].js}`;
+      }
+      if (tagDomain) {
+        tagDomain.className = `px-4 py-2 rounded-full text-sm font-medium theme-tag-domain ${tagColors[theme].domain}`;
+      }
+
+      // 곰돌이 배경 이모지 업데이트
+      const bearEmoji = document.querySelector('.bear-emoji');
+      if (bearEmoji) {
+        if (theme === 'spring') {
+          bearEmoji.textContent = '🌸';
+          bearEmoji.style.top = '-20px';
+          bearEmoji.style.right = '10px';
+        } else if (theme === 'summer') {
+          bearEmoji.textContent = '😎';
+          bearEmoji.style.top = '-30px';
+          bearEmoji.style.right = '-20px';
+        } else if (theme === 'autumn') {
+          bearEmoji.textContent = '📚';
+          bearEmoji.style.top = '10px';
+          bearEmoji.style.left = '-30px';
+        } else if (theme === 'winter') {
+          bearEmoji.textContent = '⛄';
+          bearEmoji.style.top = '-10px';
+          bearEmoji.style.left = '10px';
+        }
+      }
+
+      // 입자 변경만 처리
+      if (theme === 'spring') {
+        startParticles('🌸', 300);
+      } else if (theme === 'summer') {
+        startParticles('🍃', 250);
+      } else if (theme === 'autumn') {
+        // 낙엽: 2개 중 랜덤으로 선택
+        if (particleInterval) clearInterval(particleInterval);
+        document.querySelectorAll('.sakura').forEach(el => {
+          if (el.parentNode) el.remove();
+        });
+        particleInterval = setInterval(() => {
+          const leaf = Math.random() > 0.5 ? '🍂' : '🍁';
+          createParticle(leaf);
+        }, 250);
+      } else if (theme === 'winter') {
+        startParticles('❄️', 200);
+      }
+
+      // localStorage에 저장
+      localStorage.setItem('theme', theme);
+    }
+
+    // 테마 버튼 클릭
+    themeBtn.addEventListener('click', () => {
+      currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+      updateTheme(currentThemeIndex);
+    });
+
+    // 페이지 로드시 저장된 테마 적용
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      currentThemeIndex = themes.indexOf(savedTheme);
+      updateTheme(currentThemeIndex);
+    } else {
+      // 초기 테마 (봄) 설정
+      updateTheme(0);
+    }
+  </script>
+</body>
+</html>

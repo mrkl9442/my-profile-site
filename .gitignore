@@ -1,0 +1,23 @@
+# 시스템 파일
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 환경 설정
+.env
+.env.local
+node_modules/
+
+# 빌드 출력
+dist/
+build/
+
+# 운영 체제
+.windows-build-tools/
